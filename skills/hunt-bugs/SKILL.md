@@ -35,6 +35,23 @@ Check that the file exists before you launch.
 Use a new subagent for each stage, because each one must start without the reasoning of the others.
 If you cannot launch subagents at all, tell the user and stop: one context that plays all the stages defeats the purpose.
 
+## Split a stage to go faster
+
+You may run several agents of the same kind at once, each on its own part of the stage's work.
+Split when the work is large enough that one agent would take long or skim: a large change, or a long list of claims or reports.
+Keep a small change or a short list with one agent, and use at most four agents of one kind at a time.
+
+- Give every agent the whole brief, then name its part.
+  The parts together cover the whole stage.
+- Split the hunt by area of interest, as stage 1 describes, and the later stages by claim or report, each given to one agent.
+- Say nothing about where you expect bugs: that would be a hint.
+- Give each agent its own scratchpad directory, so that their probes do not collide.
+- Launch the agents of one kind in a single message, so that they run at the same time.
+- When an agent fails or leaves part of its work undone, launch a new one for that part.
+  Never report a part as covered when no agent finished it.
+
+The stages keep their order: a claim is refuted only after a hunter made it, and a bug is verified only after the agents that feed the verifiers have reported.
+
 ## 1. Write the brief
 
 Every stage gets the same brief, which names these:
@@ -62,29 +79,43 @@ A hint anchors the agent on your view, and an independent read is the point of r
 ## 2. Stage 1: bug-hunter
 
 Launch the `bug-hunter` agent with the brief, in the background.
+
+To split this stage, split it by area of interest, never by files: every hunter reads the whole change and attacks it from its own area.
+Choose the areas yourself for each change, from what it does and what it relies on, such as "concurrency and cancellation", "the wire format and old clients" or "SQL and migrations".
+
+**The last hunter's area is always "everything except the areas named for the other hunters"**, followed by the list of those areas.
+Named areas alone miss the bugs that fit none of them, so never replace this hunter with one more named area, even when the named areas seem to cover the change.
+
+Name an area as a topic, never as a suspicion: "retries", not "the retry may send twice".
+Tell each hunter with a named area that others cover the rest, and that it should still report a bug outside its area when it comes across one.
+
 For a step of your own work, launch the `code-quality-reviewer` agent with the same brief at the same time; it covers a different job.
 Its findings skip the next two stages, except its one-line bug notes, which go to the verifier with the other bugs.
 
 ## 3. Stage 2: attack-refuter
 
-When the hunter reports, do not fix or report its bugs yet, even an obvious one.
+When a hunter reports, do not fix or report its bugs yet, even an obvious one.
 Your next action is to launch the refuter, or the verifier when this stage is skipped.
+
+With several hunters, start on each one's lists as soon as it reports, without waiting for the others.
 
 Copy the hunter's **Attacks that failed** and **Unconfirmed** sections verbatim.
 Launch the `attack-refuter` agent with the brief and those lists.
 Leave out the rest of the hunter's report, so the refuter judges each claim on its own.
 If both lists are empty, skip this stage.
+To split a long list, keep the claims about the same code together.
 
 ## 4. Stage 3: bug-verifier
 
 The first two stages find many real bugs, and also some that are false or not worth fixing.
 An independent verifier filters those out.
 
-Wait until every agent that feeds the verifier has reported: the refuter, unless you skipped it, and the code-quality-reviewer, when it runs.
-Then collect their Blocking and Should fix bugs and the code-quality-reviewer's bug notes, each once, for one verifier run.
+Wait until every agent that feeds the verifier has reported: all the hunters, all the refuters, unless you skipped them, and the code-quality-reviewer, when it runs.
+Then collect their Blocking and Should fix bugs and the code-quality-reviewer's bug notes, each once, in one list.
 When two agents report the same bug, keep the version with the stronger trigger or proof.
 Give each an id, and copy each report's file, line, trigger and claimed effect as the agent wrote them.
 Launch the `bug-verifier` agent with the brief and that list.
+To split a long list, give each report to one verifier, and keep reports about the same code or the same cause together.
 Leave out your own view of which reports hold.
 For a PR, also give it the maintainers' decisions from its resolved review threads, such as "by design" answers (on GitHub, `gh api graphql` on `reviewThreads`), quoted as they wrote them: a report that a maintainer already declined is not a bug for this change.
 Give these to the verifier only, never to the first two stages, which must judge the code without them.
@@ -126,6 +157,7 @@ The verifier's severity is input, not the answer.
 - List the TRIVIAL ones in one line each, with the verifier's reason, so the user can overrule it.
   Leave out the ones that a maintainer already declined.
 - Leave out the FALSE ones, but say how many there were.
-- Add the hunter's **Unconfirmed** items that the refuter neither triggered nor showed false, and say which parts the hunter said got less attention.
+- Add the hunters' **Unconfirmed** items that no refuter triggered or showed false, and say which parts the hunters said got less attention.
+- If you split a stage, say how many agents of each kind ran.
 - For a step of your own work, add the code-quality-reviewer's findings in their own section.
 - Before you act on a Blocking bug, read the code it points at and check the trigger yourself.
