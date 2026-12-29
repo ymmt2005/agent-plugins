@@ -4,6 +4,10 @@ My personal skills and agents for coding agents.
 The repository is a [Claude Code plugin][cc-plugins] and its own marketplace.
 Codex, Antigravity, OpenCode and Grok Build can use it too.
 
+This repository is public in the hope that it helps someone, but I strongly discourage trusting someone else's agent skills.
+Feel free to copy and fork it.
+I do not accept issues or pull requests to this repository.
+
 [cc-plugins]: https://code.claude.com/docs/en/plugins
 
 ## What's in here
