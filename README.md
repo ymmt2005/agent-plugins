@@ -1,4 +1,4 @@
-# skills
+# agent-plugins
 
 My personal skills and agents for coding agents.
 The repository is a [Claude Code plugin][cc-plugins] and its own marketplace.
@@ -43,7 +43,7 @@ To use `architect-reviewer` there, ask for a subagent that follows `agents/archi
 ### Claude Code
 
 ```bash
-claude plugin marketplace add ymmt2005/skills
+claude plugin marketplace add ymmt2005/agent-plugins
 claude plugin install ymmt2005@ymmt2005
 ```
 
@@ -59,20 +59,20 @@ claude plugin update ymmt2005@ymmt2005
 ### Grok Build
 
 ```bash
-grok plugin install ymmt2005/skills --trust
+grok plugin install ymmt2005/agent-plugins --trust
 ```
 
 ### Codex
 
 ```bash
-codex plugin marketplace add ymmt2005/skills
+codex plugin marketplace add ymmt2005/agent-plugins
 codex plugin add ymmt2005@ymmt2005
 ```
 
 ### Antigravity
 
 ```bash
-agy plugin install https://github.com/ymmt2005/skills
+agy plugin install https://github.com/ymmt2005/agent-plugins
 ```
 
 It reports the agents as installed, but does not load them.
@@ -84,7 +84,7 @@ Clone the repository, and add its `skills` directory to `~/.config/opencode/open
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "skills": ["~/src/github.com/ymmt2005/skills/skills"]
+  "skills": ["~/src/github.com/ymmt2005/agent-plugins/skills"]
 }
 ```
 
