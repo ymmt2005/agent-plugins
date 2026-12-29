@@ -40,20 +40,21 @@ To use `architect-reviewer` there, ask for a subagent that follows `agents/archi
 
 ## Install
 
+The plugin is named `ymmt`, and the marketplace that lists it is named `ymmt2005`.
+
 ### Claude Code
 
 ```bash
-claude plugin marketplace add ymmt2005/agent-plugins
-claude plugin install ymmt2005@ymmt2005
+claude plugin install ymmt --marketplace ymmt2005/agent-plugins
 ```
 
-Names get the plugin's prefix, such as `/ymmt2005:hunt-bugs`.
+Names get the plugin's prefix, such as `/ymmt:hunt-bugs`.
 The plugin has no version number, so each commit counts as a new version.
 To update:
 
 ```bash
 claude plugin marketplace update ymmt2005
-claude plugin update ymmt2005@ymmt2005
+claude plugin update ymmt
 ```
 
 ### Grok Build
@@ -66,7 +67,7 @@ grok plugin install ymmt2005/agent-plugins --trust
 
 ```bash
 codex plugin marketplace add ymmt2005/agent-plugins
-codex plugin add ymmt2005@ymmt2005
+codex plugin add ymmt@ymmt2005
 ```
 
 ### Antigravity

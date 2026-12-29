@@ -24,7 +24,7 @@ If it exists and is not this file, read it and follow it instead of the rest of 
 ## How to launch the agents
 
 The stages below name four agents: `bug-hunter`, `attack-refuter`, `bug-verifier` and `code-quality-reviewer`.
-A plugin adds its name as a prefix, so an agent may be listed as `ymmt2005:bug-hunter`.
+A plugin adds its name as a prefix, so an agent may be listed as `ymmt:bug-hunter`.
 Launch the listed agent, whichever form its name has.
 
 Some coding agents cannot load agents from a plugin.
