@@ -1,0 +1,11 @@
+{
+  "name": "ymmt2005",
+  "description": "Skills and review agents for coding agents: a three-stage bug hunt, code quality and architecture reviewers, and cleanup of stale Git branches.",
+  "author": {
+    "name": "ymmt2005",
+    "url": "https://github.com/ymmt2005"
+  },
+  "homepage": "https://github.com/ymmt2005/skills",
+  "repository": "https://github.com/ymmt2005/skills",
+  "license": "Apache-2.0"
+}

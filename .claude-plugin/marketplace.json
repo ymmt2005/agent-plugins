@@ -1,0 +1,14 @@
+{
+  "name": "ymmt2005",
+  "description": "Personal skills and agents of ymmt2005.",
+  "owner": {
+    "name": "ymmt2005"
+  },
+  "plugins": [
+    {
+      "name": "ymmt2005",
+      "source": "./",
+      "description": "A three-stage bug hunt, code quality and architecture reviewers, and cleanup of stale Git branches."
+    }
+  ]
+}
